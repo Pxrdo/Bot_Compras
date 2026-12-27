@@ -4,12 +4,12 @@
 App_Bot/
 ├─ frontend/                React + Vite (interfaz)
 │  └─ src/
-│     ├─ api/               ÚNICO punto de contacto con el back (window.api o mockApi)
+│     ├─ api/               (window.api o mockApi)
 │     ├─ modules/           Login, Inicio, Tareas, Perfiles, Tarjetas, Historial, Ajustes
 │     ├─ services/          useBotSimulator (simulación de tareas, sin red)
 │     ├─ data/              botData (estados) y mockData (solo para el navegador)
 │     ├─ components/        Sidebar, StatusBadge
-│     └─ styles/            shared.css (módulos nuevos)
+│     └─ styles/            
 └─ backend/                 Electron (proceso principal)
    ├─ main.cjs, preload.cjs
    ├─ controllers/          canales IPC (solo exponen los canales: delegan en services)
