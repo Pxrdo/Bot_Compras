@@ -77,8 +77,7 @@
       "installerHeaderIcon": "build/icon.ico"
     },
     "portable": {
-      "artifactName": "${productName}-Portable-${version}-${arch}.${ext}",
-      "icon": "build/icon.ico"
+      "artifactName": "${productName}-Portable-${version}-${arch}.${ext}"
     }
   }
 }
