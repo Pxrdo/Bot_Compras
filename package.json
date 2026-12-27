@@ -1,0 +1,84 @@
+{
+  "name": "app-bot",
+  "version": "1.0.0",
+  "description": "Orquestador concurrente de compras automatizadas con bóveda cifrada y empaquetado Electron",
+  "author": "Pxrdo",
+  "private": true,
+  "main": "backend/main.cjs",
+  "scripts": {
+    "install:all": "npm install && npm --prefix frontend install && npm --prefix backend install",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "dev:electron": "wait-on tcp:5173 && cross-env NODE_ENV=development ELECTRON_RENDERER_URL=http://localhost:5173 electron .",
+    "dev": "concurrently -k \"npm run dev:frontend\" \"npm run dev:electron\"",
+    "build:frontend": "npm --prefix frontend run build",
+    "test:backend": "node --test backend/tests/*.test.cjs",
+    "lint:frontend": "npm --prefix frontend run lint",
+    "verify": "npm run test:backend && npm run lint:frontend && npm run build:frontend",
+    "pack:win": "npm run build:frontend && electron-builder --win --dir",
+    "dist:win": "npm run build:frontend && electron-builder --win nsis portable"
+  },
+  "dependencies": {
+    "playwright-core": "^1.50.0"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "cross-env": "^7.0.3",
+    "electron": "^35.0.0",
+    "electron-builder": "^25.1.8",
+    "wait-on": "^8.0.2"
+  },
+  "build": {
+    "appId": "com.pxrdo.appbot",
+    "productName": "AppBot",
+    "copyright": "Copyright © 2026 Pxrdo",
+    "directories": {
+      "output": "release"
+    },
+    "asar": true,
+    "asarUnpack": [
+      "node_modules/playwright-core/**/*"
+    ],
+    "files": [
+      "package.json",
+      "backend/**/*",
+      "!backend/tests/**/*",
+      "frontend/dist/**/*",
+      "node_modules/**/*",
+      "build/icon.ico"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "requestedExecutionLevel": "asInvoker",
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "artifactName": "${productName}-Setup-${version}-${arch}.${ext}",
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "AppBot",
+      "perMachine": false,
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "installerHeaderIcon": "build/icon.ico"
+    },
+    "portable": {
+      "artifactName": "${productName}-Portable-${version}-${arch}.${ext}",
+      "icon": "build/icon.ico"
+    }
+  }
+}

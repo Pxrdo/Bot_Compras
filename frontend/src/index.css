@@ -1,0 +1,265 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap');
+
+/* ========================================
+   1. VARIABLES Y TOKENS (FRAME.IO)
+   ======================================== */
+:root {
+  color-scheme: dark !important;
+  --color-carbon-vellum: #fcfcfc;
+  --color-obsidian: #0a0a13;
+  --color-pitch: #000000;
+  --color-void: #040407;
+  --color-graphite: #08080c;
+  --color-smoke: #757580;
+  --color-ash: #a3a3b3;
+  --color-charcoal: #2a2a32;
+  --color-iris-glow: #6199f6;
+  --color-twilight: #4f4f80;
+
+  --font-inter: 'Inter', -apple-system, sans-serif;
+  --font-eyebrow: 'Space Mono', monospace;
+
+  --radius-cards: 10px;
+  --radius-pills: 100px;
+}
+
+/* ========================================
+   2. RESET Y ESTILOS GLOBALES
+   ======================================== */
+/* ¡AHORA SÍ ES UN ASTERISCO! */
+* {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  overflow: hidden; 
+  background: radial-gradient(circle at center bottom, #0a1128 0%, #0a0a13 50%, #040407 100%) !important;
+  color: var(--color-carbon-vellum) !important;
+  font-family: var(--font-inter);
+  -webkit-font-smoothing: antialiased;
+  display: block !important;
+}
+
+/* ========================================
+   3. TIPOGRAFÍA Y TARJETAS
+   ======================================== */
+.frame-eyebrow {
+  font-family: var(--font-eyebrow);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  color: var(--color-iris-glow);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  display: block;
+}
+
+.frame-display {
+  font-size: 48px;
+  font-weight: 400;
+  letter-spacing: -1.92px;
+  line-height: 1.02;
+  color: var(--color-carbon-vellum);
+  margin: 0 0 16px 0;
+}
+
+.frame-card-halo {
+  background-color: var(--color-graphite);
+  border: 1px solid var(--color-twilight);
+  border-radius: var(--radius-cards);
+  box-shadow: inset 0 0 0 1px rgba(79, 79, 128, 0.3), 0 0 60px rgba(79, 79, 128, 0.15);
+  padding: 40px;
+}
+
+.frame-card {
+  background-color: var(--color-graphite);
+  border: 1px solid var(--color-charcoal);
+  border-radius: var(--radius-cards);
+  padding: 24px;
+}
+
+/* ========================================
+   4. INPUTS Y BOTONES
+   ======================================== */
+.frame-input-container {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-void);
+  border: 1px solid var(--color-charcoal);
+  border-radius: 8px;
+  padding: 8px 16px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  cursor: text;
+}
+.frame-input-container:focus-within {
+  border-color: var(--color-iris-glow) !important;
+  box-shadow: 0 0 0 1px var(--color-iris-glow) !important;
+}
+.frame-label-inner {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-smoke);
+  margin-bottom: 4px;
+  transition: color 0.2s;
+}
+.frame-input-container:focus-within .frame-label-inner { color: var(--color-iris-glow); }
+.frame-input-wrapper { display: flex; align-items: center; width: 100%; }
+.frame-input-inner {
+  border: none; background: transparent; padding: 0; font-family: var(--font-inter);
+  font-size: 16px; color: var(--color-carbon-vellum); outline: none; width: 100%;
+}
+.frame-input-inner::placeholder { color: var(--color-smoke); opacity: 1; }
+.frame-icon-btn {
+  background: none; border: none; color: var(--color-smoke); cursor: pointer;
+  padding: 0 0 0 8px; display: flex; align-items: center; justify-content: center;
+  transition: color 0.2s; outline: none;
+}
+.frame-icon-btn:hover { color: var(--color-carbon-vellum); }
+.frame-input-container:focus-within .frame-icon-btn { color: var(--color-iris-glow); }
+
+.frame-btn-pill {
+  background-color: var(--color-carbon-vellum); color: var(--color-obsidian); border: none;
+  border-radius: var(--radius-pills); padding: 14px 28px; font-family: var(--font-inter);
+  font-size: 14px; font-weight: 500; cursor: pointer; transition: transform 0.1s, opacity 0.2s;
+  display: inline-flex; justify-content: center; align-items: center;
+}
+.frame-btn-pill:hover { opacity: 0.9; transform: scale(0.98); }
+
+.frame-btn-ghost {
+  background-color: transparent; color: var(--color-carbon-vellum);
+  border: 1px solid var(--color-carbon-vellum); border-radius: var(--radius-pills);
+  padding: 10px 20px; font-family: var(--font-inter); font-size: 14px;
+  font-weight: 500; cursor: pointer; transition: all 0.2s;
+}
+.frame-btn-ghost:hover { background-color: var(--color-carbon-vellum); color: var(--color-obsidian); }
+
+/* ========================================
+   5. ESTRUCTURA DEL PANEL (CORE FIX)
+   ======================================== */
+.frame-app-shell {
+  display: grid !important;
+  grid-template-columns: 72px 1fr; /* Default a colapsado */
+  height: 100vh;
+  width: 100vw;
+  transition: grid-template-columns 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.frame-app-shell.expanded { grid-template-columns: 260px 1fr; }
+
+.frame-sidebar {
+  background-color: var(--color-void);
+  border-right: 1px solid var(--color-charcoal);
+  padding: 24px 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  z-index: 50;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  /* Se quitó overflow: hidden para que los tooltips puedan salirse del menú */
+}
+.frame-sidebar.collapsed { align-items: center; }
+.frame-sidebar.expanded { padding: 24px 16px; align-items: flex-start; }
+
+.frame-main-area {
+  padding: 40px;
+  overflow-y: auto;
+  height: 100vh;
+}
+
+/* ========================================
+   6. NAVEGACIÓN Y TOOLTIPS
+   ======================================== */
+.frame-nav-item {
+  position: relative; display: flex; align-items: center; height: 44px; border: none;
+  background: transparent; color: var(--color-smoke); border-radius: 12px;
+  cursor: pointer; transition: all 0.2s ease; white-space: nowrap;
+}
+.frame-sidebar.collapsed .frame-nav-item { justify-content: center; width: 44px; }
+.frame-sidebar.expanded .frame-nav-item { justify-content: flex-start; width: 100%; padding: 0 16px; gap: 12px; }
+
+.frame-nav-item:hover { background-color: var(--color-charcoal); color: var(--color-carbon-vellum); }
+.frame-nav-item.active { background-color: rgba(97, 153, 246, 0.1); color: var(--color-iris-glow); box-shadow: inset 2px 0 0 var(--color-iris-glow); }
+
+.frame-nav-label { 
+  transition: opacity 0.2s ease, width 0.2s ease; 
+  opacity: 0; width: 0; overflow: hidden; 
+}
+.frame-sidebar.expanded .frame-nav-label { opacity: 1; width: auto; }
+
+/* TOOLTIP FLOTANTE */
+.frame-tooltip {
+  position: absolute;
+  left: 60px; /* Sale por la derecha del icono */
+  background-color: var(--color-void);
+  border: 1px solid var(--color-twilight);
+  color: var(--color-carbon-vellum);
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-family: var(--font-inter);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-10px);
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+  z-index: 100;
+}
+.frame-sidebar.collapsed .frame-nav-item:hover .frame-tooltip { opacity: 1; transform: translateX(0); }
+.frame-sidebar.expanded .frame-tooltip { display: none; }
+
+.frame-toggle-btn {
+  background: transparent; border: none; color: var(--color-smoke); cursor: pointer;
+  display: flex; align-items: center; justify-content: center; width: 44px; height: 44px;
+  border-radius: 12px; transition: all 0.2s;
+}
+.frame-toggle-btn:hover { background-color: var(--color-charcoal); color: var(--color-carbon-vellum); }
+
+/* ========================================
+   7. ANIMACIÓN DEL BOT Y CARRUSEL
+   ======================================== */
+@keyframes botFloatActive {
+  0%, 100% { transform: translateY(0); filter: drop-shadow(0 0 20px rgba(97, 153, 246, 0.4)); }
+  50% { transform: translateY(-15px); filter: drop-shadow(0 0 40px rgba(97, 153, 246, 0.8)); }
+}
+
+@keyframes botFloatIdle {
+  0%, 100% { transform: translateY(0); filter: drop-shadow(0 0 0px transparent); }
+  50% { transform: translateY(-8px); filter: drop-shadow(0 0 0px transparent); }
+}
+
+@keyframes pulseRing {
+  0% { transform: scale(0.8); opacity: 0.8; }
+  100% { transform: scale(2.5); opacity: 0; }
+}
+
+/* Modificadores dinámicos para el botón */
+.bot-animado { transition: all 0.3s ease; }
+.bot-animado.active { animation: botFloatActive 3s ease-in-out infinite; }
+.bot-animado.idle { animation: botFloatIdle 6s ease-in-out infinite; opacity: 0.5; }
+
+.bot-animado:hover { transform: scale(1.05); }
+
+.bot-ring {
+  position: absolute; border: 1px solid var(--color-iris-glow); border-radius: 50%;
+  animation: pulseRing 3s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+}
+
+/* ========================================
+   8. TABLAS Y BADGES (DATA DISPLAY)
+   ======================================== */
+.frame-table { width: 100%; border-collapse: collapse; }
+.frame-table th { text-align: left; font-size: 12px; font-weight: 500; color: var(--color-smoke); padding: 12px 24px; border-bottom: 1px solid var(--color-charcoal); background-color: var(--color-void); }
+.frame-table td { padding: 16px 24px; border-bottom: 1px solid var(--color-charcoal); font-size: 14px; color: var(--color-carbon-vellum); }
+.frame-table tr:last-child td { border-bottom: none; }
+
+.frame-status-badge { display: inline-flex; align-items: center; gap: 6px; border-radius: var(--radius-pills); padding: 4px 10px; font-size: 12px; font-weight: 500; border: 1px solid transparent; }
+.badge-completed { background-color: rgba(22, 163, 74, 0.15); color: #4ade80; border-color: rgba(22, 163, 74, 0.3); }
+.badge-queue { background-color: rgba(97, 153, 246, 0.15); color: var(--color-iris-glow); border-color: rgba(97, 153, 246, 0.3); }
+.badge-warning { background-color: rgba(234, 88, 12, 0.15); color: #fb923c; border-color: rgba(234, 88, 12, 0.3); }
+.badge-violet { background-color: rgba(124, 58, 237, 0.15); color: #a78bfa; border-color: rgba(124, 58, 237, 0.3); }
+.badge-idle { background-color: var(--color-void); color: var(--color-smoke); border-color: var(--color-charcoal); }

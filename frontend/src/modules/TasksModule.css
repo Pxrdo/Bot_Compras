@@ -1,0 +1,152 @@
+.tk-root {
+  --tk-ok: #22c55e;
+  --tk-warn: #f59e0b;
+  --tk-danger: #ef4444;
+  --tk-info: var(--color-iris-glow);
+  --tk-accent-soft: rgba(97, 153, 246, 0.1);
+  --tk-danger-soft: rgba(239, 68, 68, 0.1);
+}
+
+/* ---------- Header ---------- */
+.tk-header { margin-bottom: 32px; }
+.tk-title { font-size: 38px; margin-bottom: 8px; }
+.tk-subtitle { margin: 0; color: var(--color-smoke); font-size: 16px; max-width: 560px; }
+.tk-sim-note {
+  display: inline-block;
+  margin: 16px 0 0;
+  padding: 8px 12px;
+  border: 1px solid var(--color-charcoal);
+  border-left: 3px solid var(--tk-warn);
+  border-radius: 6px;
+  font-size: 13px;
+  color: var(--color-smoke);
+}
+
+/* ---------- Resumen ---------- */
+.tk-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 16px;
+  margin-bottom: 32px;
+}
+.tk-stat { display: flex; flex-direction: column; gap: 4px; }
+.tk-stat-value { font-size: 28px; font-weight: 500; color: var(--color-carbon-vellum); }
+.tk-stat-label { font-size: 13px; color: var(--color-smoke); }
+.tk-ok { color: var(--tk-ok); }
+.tk-bad { color: var(--tk-danger); }
+
+.tk-progress { margin-top: 10px; height: 6px; border-radius: 3px; background: var(--color-charcoal); overflow: hidden; }
+.tk-progress-bar { height: 100%; background: var(--tk-info); transition: width 0.3s ease; }
+
+/* ---------- Formulario ---------- */
+.tk-form-card {
+  margin-bottom: 32px;
+  border: 1px solid var(--color-iris-glow);
+  box-shadow: 0 0 20px var(--tk-accent-soft);
+}
+.tk-form-title { font-size: 16px; font-weight: 500; color: var(--color-carbon-vellum); margin: 0 0 24px; }
+.tk-form-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+.tk-span-3 { grid-column: span 3; }
+.tk-span-4 { grid-column: span 4; }
+.tk-span-5 { grid-column: span 5; }
+.tk-span-12 { grid-column: 1 / -1; }
+.tk-actions { display: flex; justify-content: flex-end; gap: 8px; }
+.tk-btn-cancel { border-color: transparent; color: var(--color-smoke); }
+.tk-select { background-color: var(--color-void); }
+.tk-error { display: block; margin-top: 6px; font-size: 12px; color: var(--tk-danger); }
+.tk-form-grid [aria-invalid='true'] { border-color: var(--tk-danger); }
+.tk-empty-inline { margin: 0 0 16px; color: var(--color-smoke); }
+
+@media (max-width: 800px) {
+  .tk-form-grid > * { grid-column: 1 / -1; }
+}
+
+/* ---------- Tabla ---------- */
+.tk-table-card,
+.tk-log-card { padding: 0; overflow: hidden; }
+.tk-log-card { margin-top: 32px; }
+
+.tk-toolbar {
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--color-charcoal);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.tk-toolbar-title { font-weight: 500; font-size: 15px; color: var(--color-carbon-vellum); }
+.tk-toolbar-actions { display: flex; align-items: center; gap: 8px; }
+
+.tk-add-btn {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border-radius: 8px;
+  background-color: var(--tk-accent-soft);
+  color: var(--color-iris-glow);
+}
+.tk-add-btn svg { transition: transform 0.2s ease; }
+.tk-add-btn[aria-expanded='true'] { background-color: var(--tk-danger-soft); color: var(--tk-danger); }
+.tk-add-btn[aria-expanded='true'] svg { transform: rotate(45deg); }
+
+.tk-table-scroll { max-height: 440px; overflow: auto; }
+.tk-mono { font-family: var(--font-eyebrow); }
+.tk-muted { color: var(--color-smoke); }
+.tk-strong { font-weight: 500; }
+.tk-right { text-align: right; }
+.tk-sub { font-size: 12px; color: var(--color-smoke); }
+.tk-order { font-size: 12px; color: var(--color-iris-glow); }
+.tk-empty { text-align: center; padding: 40px; color: var(--color-smoke); }
+
+.tk-row-actions { display: inline-flex; gap: 4px; }
+.tk-icon-action {
+  background: none;
+  border: none;
+  padding: 6px;
+  border-radius: 6px;
+  cursor: pointer;
+  color: var(--color-smoke);
+}
+.tk-icon-action:hover:not(:disabled) { background: var(--tk-accent-soft); color: var(--color-iris-glow); }
+.tk-icon-action.tk-danger { color: var(--tk-danger); opacity: 0.8; }
+.tk-icon-action.tk-danger:hover:not(:disabled) { background: var(--tk-danger-soft); color: var(--tk-danger); opacity: 1; }
+.tk-icon-action:disabled { opacity: 0.3; cursor: not-allowed; }
+
+/* ---------- Badges de estado ---------- */
+.tk-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  background: color-mix(in srgb, currentColor 14%, transparent);
+}
+.tk-idle, .tk-stopped { color: var(--color-smoke); }
+.tk-scheduled { color: var(--tk-warn); }
+.tk-preparing, .tk-carting, .tk-paying { color: var(--tk-info); }
+.tk-approved { color: var(--tk-ok); }
+.tk-pending { color: var(--tk-warn); }
+.tk-declined, .tk-error { color: var(--tk-danger); }
+
+/* ---------- Registro ---------- */
+.tk-log { list-style: none; margin: 0; padding: 8px 24px 16px; max-height: 260px; overflow: auto; }
+.tk-log li { display: flex; gap: 16px; padding: 6px 0; font-size: 13px; border-bottom: 1px solid var(--color-charcoal); }
+.tk-log li:last-child { border-bottom: none; }
+.tk-log-info { color: var(--color-ash); }
+.tk-log-success { color: var(--tk-ok); }
+.tk-log-warn { color: var(--tk-warn); }
+.tk-log-error { color: var(--tk-danger); }
+
+/* ---------- Foco visible ---------- */
+.tk-add-btn:focus-visible,
+.tk-icon-action:focus-visible {
+  outline: 2px solid var(--color-iris-glow);
+  outline-offset: 2px;
+}

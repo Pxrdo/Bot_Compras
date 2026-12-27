@@ -1,0 +1,67 @@
+/* Estilos compartidos por los módulos nuevos (Tarjetas, Historial, Ajustes).
+   Prefijo ui-. Usan las variables de index.css. */
+
+.ui-root {
+  --ui-danger: #ef4444;
+  --ui-danger-soft: rgba(239, 68, 68, 0.1);
+  --ui-accent-soft: rgba(97, 153, 246, 0.1);
+}
+
+.ui-header { margin-bottom: 40px; }
+.ui-title { font-size: 38px; margin-bottom: 8px; }
+.ui-subtitle { margin: 0; color: var(--color-smoke); font-size: 16px; max-width: 560px; }
+
+/* Formulario */
+.ui-form-card { margin-bottom: 40px; border: 1px solid var(--color-iris-glow); box-shadow: 0 0 20px var(--ui-accent-soft); }
+.ui-form-title { font-size: 16px; font-weight: 500; color: var(--color-carbon-vellum); margin: 0 0 24px; }
+.ui-form-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.ui-span-2 { grid-column: span 2; }
+.ui-span-3 { grid-column: span 3; }
+.ui-span-4 { grid-column: span 4; }
+.ui-span-5 { grid-column: span 5; }
+.ui-span-6 { grid-column: span 6; }
+.ui-span-8 { grid-column: span 8; }
+.ui-span-12 { grid-column: 1 / -1; }
+.ui-actions { display: flex; justify-content: flex-end; gap: 8px; }
+.ui-btn-cancel { border-color: transparent; color: var(--color-smoke); }
+.ui-select { background-color: var(--color-void); }
+.ui-error { display: block; margin-top: 6px; font-size: 12px; color: var(--ui-danger); }
+.ui-form-grid [aria-invalid='true'] { border-color: var(--ui-danger); }
+.ui-note { margin: 0; font-size: 13px; color: var(--color-smoke); }
+.ui-ok { color: #4ade80; font-size: 13px; }
+
+@media (max-width: 800px) {
+  .ui-form-grid > * { grid-column: 1 / -1; }
+}
+
+/* Tabla */
+.ui-table-card { padding: 0; overflow: hidden; }
+.ui-toolbar { padding: 20px 24px; border-bottom: 1px solid var(--color-charcoal); display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.ui-toolbar-title { font-weight: 500; font-size: 15px; color: var(--color-carbon-vellum); }
+.ui-toolbar-actions { display: flex; align-items: center; gap: 8px; }
+.ui-table-scroll { max-height: 560px; overflow: auto; }
+.ui-mono { font-family: var(--font-eyebrow); }
+.ui-muted { color: var(--color-smoke); }
+.ui-strong { font-weight: 500; }
+.ui-right { text-align: right; }
+.ui-sub { font-size: 12px; color: var(--color-smoke); }
+.ui-empty { text-align: center; padding: 40px; color: var(--color-smoke); }
+.ui-tag { display: inline-block; margin-left: 8px; padding: 1px 8px; border-radius: 999px; font-size: 11px; color: var(--color-smoke); border: 1px solid var(--color-charcoal); }
+.ui-banner { margin: 0 0 16px; padding: 10px 14px; border-radius: 8px; font-size: 13px; color: var(--ui-danger); background: var(--ui-danger-soft); }
+
+.ui-add-btn { width: 32px; height: 32px; padding: 0; border-radius: 8px; background-color: var(--ui-accent-soft); color: var(--color-iris-glow); }
+.ui-add-btn svg { transition: transform 0.2s ease; }
+.ui-add-btn[aria-expanded='true'] { background-color: var(--ui-danger-soft); color: var(--ui-danger); }
+.ui-add-btn[aria-expanded='true'] svg { transform: rotate(45deg); }
+
+/* Eliminar con confirmación */
+.ui-danger-btn, .ui-link-btn { background: none; border: none; cursor: pointer; border-radius: 6px; }
+.ui-danger-btn { color: var(--ui-danger); opacity: 0.8; padding: 4px; }
+.ui-danger-btn:hover { opacity: 1; background: var(--ui-danger-soft); }
+.ui-confirm { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--color-smoke); }
+.ui-link-btn { font: inherit; font-size: 13px; padding: 2px 8px; color: var(--color-smoke); }
+.ui-link-btn:hover { background: var(--ui-accent-soft); }
+.ui-link-danger { color: var(--ui-danger); }
+.ui-link-danger:hover { background: var(--ui-danger-soft); }
+
+.ui-add-btn:focus-visible, .ui-danger-btn:focus-visible, .ui-link-btn:focus-visible { outline: 2px solid var(--color-iris-glow); outline-offset: 2px; }
